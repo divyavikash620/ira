@@ -10,7 +10,7 @@ import urllib.request
 import webbrowser
 import ctypes
 from datetime import datetime
-from pathlib import Path
+from pathlib import Path, PureWindowsPath
 from typing import Any, Dict, List, Optional, Tuple
 from bs4 import BeautifulSoup
 import psutil
@@ -223,7 +223,6 @@ def open_application(
             "pid": launched_pid,
             "delegated": v_res.get("delegated", False),
             "window": v_res.get("window"),
-            "message": v_res.get("message", f"Attempted launch for {app_name}."),
             **extra_chrome,
             "message": final_message,
         }
@@ -448,7 +447,7 @@ def read_file_contents(path: str, max_chars: int = 4000) -> Dict[str, Any]:
     clean_path = os.path.expandvars(os.path.expanduser(path.strip().strip('"').strip("'")))
     target_path = Path(clean_path).resolve()
 
-    if target_path.stem.upper() in WINDOWS_RESERVED_DEVICES:
+    if PureWindowsPath(clean_path).name.split(".")[0].rstrip().upper() in WINDOWS_RESERVED_DEVICES or target_path.stem.upper() in WINDOWS_RESERVED_DEVICES:
         err_msg = f"Access denied: '{clean_path}' refers to a reserved Windows device."
         logger.warning(err_msg)
         return {"status": "error", "message": err_msg}
@@ -519,7 +518,10 @@ def get_system_status() -> Dict[str, Any]:
         cpu_percent = psutil.cpu_percent(interval=0.1)
         mem = psutil.virtual_memory()
         disk = psutil.disk_usage("C:\\" if os.name == "nt" else "/")
-        battery = psutil.sensors_battery()
+        try:
+            battery = psutil.sensors_battery()
+        except (OSError, NotImplementedError):
+            battery = None
 
         ram_used_gb = round(mem.used / (1024 ** 3), 2)
         ram_total_gb = round(mem.total / (1024 ** 3), 2)
@@ -536,7 +538,7 @@ def get_system_status() -> Dict[str, Any]:
             battery_info = {
                 "percent": None,
                 "power_plugged": None,
-                "description": "AC Power / No battery detected"
+                "description": "Battery information unavailable"
             }
 
         summary = (
@@ -1179,7 +1181,6 @@ def analyze_screen(question: str = "Describe what is currently visible on the sc
             messages=[
                 {
                     "role": "user",
-                    "content": clean_question,
                     "content": prompt_text,
                     "images": [temp_img_path],
                 }

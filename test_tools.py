@@ -7,6 +7,7 @@ import sys
 import tempfile
 import urllib.parse
 from pathlib import Path
+from types import SimpleNamespace
 from unittest.mock import patch, MagicMock
 
 import pytest
@@ -355,7 +356,8 @@ class TestSystemControl:
         mock_key_send.assert_called_once()
 
     def test_lock_screen_action(self):
-        with patch("ctypes.windll.user32.LockWorkStation", create=True) as mock_lock:
+        with patch("ctypes.windll", create=True) as native:
+            mock_lock = native.user32.LockWorkStation
             res = tools.system_control("lock_screen")
             assert res["status"] == "success"
             assert res["action"] == "lock_screen"
@@ -883,7 +885,7 @@ class TestGetActiveWindowInfo:
         mock_proc = MagicMock()
         mock_proc.name.return_value = "Code.exe"
 
-        with patch("ctypes.windll.user32", mock_user32, create=True), \
+        with patch("ctypes.windll", SimpleNamespace(user32=mock_user32), create=True), \
              patch("psutil.Process", return_value=mock_proc):
             res = tools.get_active_window_info()
             assert res["status"] == "success"
@@ -895,7 +897,7 @@ class TestGetActiveWindowInfo:
         mock_user32 = MagicMock()
         mock_user32.GetForegroundWindow.return_value = 0
 
-        with patch("ctypes.windll.user32", mock_user32, create=True):
+        with patch("ctypes.windll", SimpleNamespace(user32=mock_user32), create=True):
             res = tools.get_active_window_info()
             assert res["status"] == "success"
             assert res["title"] == "None"
@@ -919,7 +921,7 @@ class TestGetActiveWindowInfo:
 
         mock_user32.GetWindowThreadProcessId.side_effect = fake_get_pid
 
-        with patch("ctypes.windll.user32", mock_user32, create=True), \
+        with patch("ctypes.windll", SimpleNamespace(user32=mock_user32), create=True), \
              patch("psutil.Process", side_effect=psutil.NoSuchProcess(8888)):
             res = tools.get_active_window_info()
             assert res["status"] == "success"
@@ -930,7 +932,7 @@ class TestGetActiveWindowInfo:
         mock_user32 = MagicMock()
         mock_user32.GetForegroundWindow.side_effect = Exception("OS query failure")
 
-        with patch("ctypes.windll.user32", mock_user32, create=True):
+        with patch("ctypes.windll", SimpleNamespace(user32=mock_user32), create=True):
             res = tools.get_active_window_info()
             assert res["status"] == "error"
             assert "OS query failure" in res["message"]

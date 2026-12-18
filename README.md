@@ -40,3 +40,31 @@ IRA is a modular, local-first Windows 11 voice and autonomous computer-use assis
 ```
 
 See [IRA_PHASE_2_REPORT.md](file:///c:/Users/divya/Desktop/ira/IRA_PHASE_2_REPORT.md), [IRA_PHASE_1_5_REPORT.md](file:///c:/Users/divya/Desktop/ira/IRA_PHASE_1_5_REPORT.md), and [IRA_PHASE_1_REPORT.md](file:///c:/Users/divya/Desktop/ira/IRA_PHASE_1_REPORT.md) for architecture, benchmarks, and verification records.
+
+## Linux development and headless testing
+
+Use an isolated virtual environment and run from the repository root. Python 3.11 is the Windows target. The CLI also runs under Python 3.12 on Linux. The SOCKS extra supports environments configured with a SOCKS proxy.
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt 'httpx[socks]'
+python -m py_compile agent.py
+python agent.py --diagnose-routing 'Open Downloads'
+python agent.py --query 'check system status'
+python agent.py --text
+```
+
+Text mode defaults to silent on Linux. Voice mode needs PortAudio, audio devices, and local speech models. General conversation requires a configured provider. For browser tests install Chromium during setup with `python -m playwright install chromium --only-shell` or set `IRA_CHROMIUM_EXECUTABLE` to the absolute path of an existing working Chromium executable. Set `BROWSER_HEADLESS=true` when a display is unavailable.
+
+Run the unmodified test selection with `python -m pytest -q`. For Linux unit testing without desktop hardware, the following optional mode supplies patch targets for unavailable OS and audio APIs. Unpatched native operations raise errors. Use it only in a dedicated pytest process. It leaves the real OCR and browser integration tests enabled.
+
+```bash
+(
+  export HOME="$(mktemp -d)"
+  mkdir -p "$HOME/Desktop" "$HOME/Documents" "$HOME/Downloads"
+  python -m pytest -p headless_tests -q
+)
+```
+
+If Playwright browsers are cached under your normal home, export PLAYWRIGHT_BROWSERS_PATH pointing to that cache before switching HOME. Windows.Media.Ocr requires Windows. Run live voice and window checks separately on an unlocked Windows desktop with `.\.venv\Scripts\python.exe verify_ira_unified.py --interactive --voice`. Use disposable documents and save other work first.

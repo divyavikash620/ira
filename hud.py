@@ -8,7 +8,6 @@ import time
 import queue
 import logging
 import threading
-from typing import Optional, Tuple
 from typing import Any, List, Optional, Tuple
 
 logger = logging.getLogger("VoiceAssistantHUD")

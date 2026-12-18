@@ -14,8 +14,20 @@ import re
 from pathlib import Path
 from typing import Any, Optional, Tuple, Callable, List, Dict
 import numpy as np
-import sounddevice as sd
 import config
+
+try:
+    import sounddevice as sd
+except (ImportError, OSError) as exc:
+    # Allow text mode and offline synthesis without a native PortAudio runtime.
+    sd = None
+    _audio_import_error = str(exc)
+
+
+def require_portaudio() -> None:
+    if sd is None:
+        raise RuntimeError(f"Voice mode requires sounddevice and PortAudio ({_audio_import_error}). Use --text instead.")
+
 
 logger = logging.getLogger("VoiceAssistantAudio")
 
@@ -1305,7 +1317,7 @@ class AudioRecorder:
         self._last_release_latency_ms: Optional[float] = None
         self._last_capture_halt_latency_ms: Optional[float] = None
 
-    def _audio_callback(self, indata: np.ndarray, frames: int, time_info: Any, status: sd.CallbackFlags) -> None:
+    def _audio_callback(self, indata: np.ndarray, frames: int, time_info: Any, status: "sd.CallbackFlags") -> None:
         """Callback executed in real-time by sounddevice."""
         if status:
             logger.warning(f"SoundDevice status warning: {status}")
