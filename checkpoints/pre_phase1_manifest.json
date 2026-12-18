@@ -1,0 +1,177 @@
+{
+  "created_at": "2026-11-29T20:54:02+0530",
+  "files": {
+    ".vscode/settings.json": {
+      "size": 40,
+      "sha256": "d0a49a7492fe5bde03eb5a7cff61747d91c96a9471987ed92cb200b37e1e94e7"
+    },
+    "agent.py": {
+      "size": 79178,
+      "sha256": "ff2cbc2057575228f7345484b3980b822836dd11c97c7c3b6b459e9293d422dd"
+    },
+    "AGENTS.md": {
+      "size": 1422,
+      "sha256": "29e681e8f2f7c95f9b9034eed24f03bec368bf27d4f52b0ec150a905bc1f2cf5"
+    },
+    "audio.py": {
+      "size": 65114,
+      "sha256": "c8a5989a9e4f73c01f8777f7807c7c400665b017a1ae4ecf68858b87c91d4e4d"
+    },
+    "BASELINE_REPORT.md": {
+      "size": 10138,
+      "sha256": "980c2dca1cc97adaed7a956060e5b7f32aaf2500e6592c385cf983097194cd08"
+    },
+    "benchmark_pipeline.py": {
+      "size": 13352,
+      "sha256": "df7893d080feecc12ccfd0b5f4827c303c1c99c78e2d566b8daa797f1cc66ae3"
+    },
+    "benchmarks/baseline_report.json": {
+      "size": 2775,
+      "sha256": "4562dc16d9ee5e0baa5621bbc9b773f8265b2d2fa69ce206b84154fbe7ab013d"
+    },
+    "benchmarks/final_acceptance_report.json": {
+      "size": 8629,
+      "sha256": "2064350d194b1d6d7c3c3df9b5c5893672602920c8690f4e0045b5b9f6ba026d"
+    },
+    "benchmarks/measure_hardware_ptt_latency.py": {
+      "size": 4241,
+      "sha256": "6d5855bd736aab4b0d015591579aef4a72e1abfdb5e5cc884c1bf7fd53398e9c"
+    },
+    "benchmarks/phase1_stt_validation.json": {
+      "size": 1432,
+      "sha256": "99ba90f6b854c4a621a732b065857b105af2c83326735b64466c9b2980d984d9"
+    },
+    "benchmarks/phase2_hardware_ptt_latency.json": {
+      "size": 978,
+      "sha256": "829ac89356eb2033a03213602ee70192cdb4c40765d286ae5e0a558f4d7034cc"
+    },
+    "benchmarks/phase5_baseline.json": {
+      "size": 8694,
+      "sha256": "d36f6faf2befaea9f82bff129cb9d1fc8018dbd0b9b693efe572a2779dbf096b"
+    },
+    "benchmarks/phase5_report.json": {
+      "size": 4812,
+      "sha256": "bac688dfe1c040c542e40d9be9c8ceea5ac63ec1d8ae2f4deb244c5679d362bd"
+    },
+    "benchmarks/run_final_benchmarks.py": {
+      "size": 29172,
+      "sha256": "3b81f781465b0fa11c5aab7a6d763831f91ac7ced1c16b1773340847b74440c4"
+    },
+    "benchmarks/run_phase5_benchmarks.py": {
+      "size": 19201,
+      "sha256": "b47c1f8b35368b30d5fedcb43dfc317dbff09f57f074878cf5d3d07f10fccf5e"
+    },
+    "benchmarks/validate_cuda_stt.py": {
+      "size": 8361,
+      "sha256": "e4a4012b2e4a512177f046fe0046104c7f034fd43ac981faa997d63c98824886"
+    },
+    "bootstrap.py": {
+      "size": 13510,
+      "sha256": "4875729f6ca6ffcfc6c86111c60b4db28b202bfc5f1c47dee3c7350c938e1751"
+    },
+    "BUILDER_PROMPT.md": {
+      "size": 16758,
+      "sha256": "3288d98f4e21432d3894158b1b02a8f99bd6d1eb918d8eab4dcd4b9c6fd5428f"
+    },
+    "config.py": {
+      "size": 3703,
+      "sha256": "293edf2d610b607534e7ff8ce64e5ede091ced89b42480341ca9a1d42f4ccf59"
+    },
+    "DEEPSEEK_BUILD_PROMPT.md": {
+      "size": 16758,
+      "sha256": "3288d98f4e21432d3894158b1b02a8f99bd6d1eb918d8eab4dcd4b9c6fd5428f"
+    },
+    "hud.py": {
+      "size": 16596,
+      "sha256": "1bb79f5cbd1749ab38682b6e857a1b872bba393a45ac200264404cbdbc9e356a"
+    },
+    "IMPLEMENTATION_PLAN.md": {
+      "size": 28200,
+      "sha256": "61fdc9bed8703d76f321ff84751c29d7c575cdedfe9cf953b6a44845d72cbab6"
+    },
+    "install_startup.bat": {
+      "size": 1360,
+      "sha256": "43bcc08cee6705f366185407df2efcbf6e6925e7ebd3e47206140b1764c02471"
+    },
+    "ira_memory.db": {
+      "size": 20480,
+      "sha256": "8cae0b9d8191fbbee36e78d6e90fd6adc2bad2dd60067c9bc449701f296d6ce0"
+    },
+    "IRA_TECHNICAL_AUDIT.md": {
+      "size": 101442,
+      "sha256": "43b08c92be63899cf00a5b87b24f92a847abf8c62b604fe2e1ce62d91be1c8a7"
+    },
+    "jarvis_features.py": {
+      "size": 38648,
+      "sha256": "c561a50bcd9c9205466a81741d3ee9f4ab0165dcc19ae6b5ec29eb3031cfe73a"
+    },
+    "memory.py": {
+      "size": 18597,
+      "sha256": "5239e902376715b7744301a5e0ff87357893a867f2a3fec1a9ccfff34757b59b"
+    },
+    "PHASE5_REPORT.md": {
+      "size": 11188,
+      "sha256": "6b5dcf558952df78a835011c40c04b5ba4ac2ca36af7285c739d074772759a3d"
+    },
+    "PHASE6_REPORT.md": {
+      "size": 9187,
+      "sha256": "7aed4ff86e3e8509ba2567d1e9a7cb3920759a74e12ade697e83f933734dd40b"
+    },
+    "PHASE7_REPORT.md": {
+      "size": 34172,
+      "sha256": "062ffb3edcc6fef1b5a10bde9ead11768df43360bebbc98b28779deba1c6dff7"
+    },
+    "requirements.txt": {
+      "size": 190,
+      "sha256": "7c30fc37d8d85eee6c1502e70e1d86e3c32ad06b859625bca9f6259064b3e64c"
+    },
+    "scratch/test_parser_scratch.py": {
+      "size": 8014,
+      "sha256": "2dd32fde5bf0985cea6716ba591b33cb7eb7e18776fbccc67cc3f0e7bc9b3f98"
+    },
+    "start_ira_background.vbs": {
+      "size": 770,
+      "sha256": "0020af411c90e1ae1062732b6c5602ad218b55bdd76016b3c7fc7c5bbdd9a092"
+    },
+    "test_acceptance.py": {
+      "size": 12687,
+      "sha256": "3a96ba17da56ae9f72846a4aa8277d282b03de0b42dda685add87d5f1ee08a91"
+    },
+    "test_hud.py": {
+      "size": 7817,
+      "sha256": "76a847c499f4c2493ac93196046e7fc3c3667a44091b48f40de1b53dd3e8104a"
+    },
+    "test_jarvis_features.py": {
+      "size": 16364,
+      "sha256": "fecc0c1f25f5bbd4bb7f1235bdee7f50730e59c72519b5a30fa5264fe21280a2"
+    },
+    "test_model_memory.py": {
+      "size": 11139,
+      "sha256": "d467cad314678fcd4e54b23280e0b8f827b3b8d61e07676c5a93dee45d3bd120"
+    },
+    "test_push_to_talk.py": {
+      "size": 13293,
+      "sha256": "d915d2a9884211dd659a968838b770f492ac5cbe52a0cdd0e15f488aebfb412c"
+    },
+    "test_streaming.py": {
+      "size": 18557,
+      "sha256": "3ef6154436c42f8001c13c6ba94278acc69e03ac0df5ef0c0e48ff0441ebe9f6"
+    },
+    "test_tools.py": {
+      "size": 66996,
+      "sha256": "7719ab8055a80d47206c0d763983ec26293062cd55e2ae1b5cfb8f7ace48cf30"
+    },
+    "test_tts.py": {
+      "size": 8604,
+      "sha256": "ba3f10987e1a325a04a6b75fd99d986023d281e84a2cc09a93115e8d1375db25"
+    },
+    "tools.py": {
+      "size": 66209,
+      "sha256": "80eed95a0f63bebd0330415b266252890a65d7f280fbe7157fa75a0c6913db25"
+    },
+    "tray.py": {
+      "size": 8717,
+      "sha256": "91d97fac4b88a7ce667a20a570737caa90ee75a31c6ef1c9a8b7540c938109f9"
+    }
+  }
+}

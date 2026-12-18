@@ -1,0 +1,135 @@
+{
+  "phase": "Phase 5: GPU Memory Profiling, Ollama Context Optimization and Model Retention",
+  "timestamp": "2026-10-18T15:05:00+0530",
+  "verification_status": "PASSED",
+  "test_suite": {
+    "baseline_collected": 162,
+    "baseline_passed": 162,
+    "phase5_added": 16,
+    "total_collected": 178,
+    "total_passed": 178,
+    "failures": 0,
+    "duration_seconds": 24.71
+  },
+  "hardware_environment": {
+    "os": "Windows 11 Home Single Language (10.0.26100)",
+    "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU",
+    "total_vram_mib": 6141,
+    "cpu": "13th Gen Intel(R) Core(TM) i7-13620H (16 threads)",
+    "system_ram_gb": 15.64,
+    "python_executable": "C:\\Users\\divya\\Desktop\\ira\\.venv\\Scripts\\python.exe"
+  },
+  "empirical_memory_baseline": {
+    "state_1_idle": {
+      "description": "Idle Assistant with no models loaded",
+      "gpu_used_mib": 124,
+      "gpu_free_mib": 5797,
+      "ram_used_gb": 11.48,
+      "ollama_ps_models": 0
+    },
+    "state_2_ollama_alone": {
+      "description": "Qwen2.5-7B resident alone in Ollama",
+      "gpu_used_mib": 4247,
+      "gpu_free_mib": 1674,
+      "vram_delta_mib": 4123,
+      "ram_used_gb": 12.55,
+      "cold_load_duration_ms": 7036.93,
+      "warm_latency_ms": 1060.33,
+      "ollama_reported_processor": "16%/84% CPU/GPU",
+      "ollama_reported_context": 2048,
+      "ollama_reported_size": "5.0 GB"
+    },
+    "state_3_whisper_alone": {
+      "description": "Faster-Whisper small resident and transcribing on CUDA",
+      "gpu_used_mib": 863,
+      "gpu_free_mib": 5058,
+      "vram_delta_mib": 739,
+      "ram_used_gb": 12.01,
+      "whisper_init_ms": 2606.25,
+      "whisper_transcribe_ms": 304.78,
+      "device": "cuda",
+      "compute_type": "float16"
+    },
+    "state_4_sequential": {
+      "description": "Sequential voice session (STT -> LLM)",
+      "gpu_used_mib": 4985,
+      "gpu_free_mib": 936,
+      "ram_used_gb": 13.06,
+      "stt_duration_ms": 149.69,
+      "llm_duration_ms": 7020.35,
+      "total_session_ms": 7170.04
+    },
+    "state_5_concurrent_residency": {
+      "description": "Both Whisper and Qwen2.5-7B resident and active concurrently",
+      "gpu_used_mib": 4985,
+      "gpu_free_mib": 936,
+      "vram_utilization_percent": 81.2,
+      "ram_used_gb": 13.07,
+      "concurrent_roundtrip_ms": 2127.25,
+      "ollama_placement": "16%/84% CPU/GPU",
+      "oom_events": 0,
+      "stability": "STABLE"
+    },
+    "state_6_post_unload": {
+      "description": "Post explicit unload / keep_alive=0",
+      "gpu_used_mib": 863,
+      "gpu_free_mib": 5058,
+      "vram_freed_mib": 4122,
+      "ram_used_gb": 11.95,
+      "ollama_ps_models": 0
+    }
+  },
+  "piper_tts_footprint": {
+    "engine": "piper",
+    "model_path": "models/piper/en_US-lessac-medium.onnx",
+    "execution_provider": "CPUExecutionProvider",
+    "vram_allocated_mib": 0,
+    "synthesis_latency_ms": 106.41,
+    "conclusion": "Piper runs 100% on CPU and introduces zero GPU VRAM pressure"
+  },
+  "context_optimization_comparison": {
+    "1024": {
+      "cold_load_ms": 8239.23,
+      "gpu_used_mib": 4295,
+      "follow_up_ttft_ms": 693.36,
+      "follow_up_total_ms": 3126.66,
+      "extended_history_total_ms": 6908.21,
+      "limitation": "Insufficient token budget (~370 tokens) for multi-turn history alongside tools schema"
+    },
+    "2048": {
+      "cold_load_ms": 8387.76,
+      "gpu_used_mib": 4345,
+      "follow_up_ttft_ms": 572.04,
+      "follow_up_total_ms": 3385.67,
+      "extended_history_total_ms": 7072.03,
+      "advantage": "Optimal balance: fastest follow-up TTFT (572ms), retains 10-15 turns and full tool schemas, fits in 4.3 GB VRAM"
+    },
+    "4096": {
+      "cold_load_ms": 14452.34,
+      "gpu_used_mib": 4313,
+      "follow_up_ttft_ms": 672.10,
+      "follow_up_total_ms": 4241.61,
+      "extended_history_total_ms": 8632.86,
+      "penalty": "Severe cold-start penalty (+72% to 14.5s) and +22% slower extended dialogue latency with no accuracy benefit"
+    }
+  },
+  "implemented_settings": {
+    "config_file": "config.py",
+    "OLLAMA_NUM_CTX": 2048,
+    "OLLAMA_KEEP_ALIVE": "15m",
+    "propagation_points": [
+      "agent.py:_chat_with_ollama (streaming client.chat)",
+      "agent.py:_chat_with_ollama (streaming fallback client.chat)",
+      "agent.py:_chat_with_ollama (non-streaming client.chat)",
+      "agent.py:stop_session (background retainer thread)",
+      "agent.py:stop (clean shutdown keep_alive=0 purge)",
+      "bootstrap.py:unload_models (configurable keep_alive)",
+      "bootstrap.py:is_server_reachable (60s TTL cache)"
+    ]
+  },
+  "rollback_procedure": {
+    "revert_context": "Set OLLAMA_NUM_CTX=1024 or unset in environment",
+    "revert_retention": "Set OLLAMA_KEEP_ALIVE=5m or 0 for immediate unloading",
+    "full_rollback_command": "git checkout config.py agent.py bootstrap.py"
+  }
+}

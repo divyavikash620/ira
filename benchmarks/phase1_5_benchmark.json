@@ -1,0 +1,127 @@
+{
+  "nlu_70_prompt_benchmark": {
+    "total": 70,
+    "passed": 70,
+    "accuracy_pct": 100.0,
+    "avg_latency_ms": 5.384,
+    "failures": []
+  },
+  "live_ollama_qwen25_3b": {
+    "skipped": false,
+    "model": "qwen2.5:3b",
+    "ollama_ps": "NAME    ID    SIZE    PROCESSOR    CONTEXT    RUNNER    UNTIL",
+    "baseline_avg_ms": 2422.6,
+    "baseline_accuracy_pct": 83.3,
+    "focused_avg_ms": 1447.1,
+    "focused_accuracy_pct": 100.0,
+    "baseline_details": [
+      {
+        "prompt": "Open Notepad and type Hello IRA",
+        "ms": 9141.6,
+        "calls": [
+          "ui_click"
+        ],
+        "schema_count": 34,
+        "hit": false
+      },
+      {
+        "prompt": "Find the latest PDF in my downloads folder",
+        "ms": 1381.0,
+        "calls": [
+          "list_directory"
+        ],
+        "schema_count": 34,
+        "hit": true
+      },
+      {
+        "prompt": "Tell me a short story about the moon",
+        "ms": 768.3,
+        "calls": [],
+        "schema_count": 34,
+        "hit": true
+      },
+      {
+        "prompt": "Open FileHandling on my desktop",
+        "ms": 1199.4,
+        "calls": [
+          "open_user_folder"
+        ],
+        "schema_count": 34,
+        "hit": true
+      },
+      {
+        "prompt": "Select the second Chrome profile",
+        "ms": 1109.9,
+        "calls": [
+          "select_chrome_profile"
+        ],
+        "schema_count": 34,
+        "hit": true
+      },
+      {
+        "prompt": "What do you remember about me?",
+        "ms": 935.6,
+        "calls": [
+          "manage_preferences"
+        ],
+        "schema_count": 34,
+        "hit": true
+      }
+    ],
+    "focused_details": [
+      {
+        "prompt": "Open Notepad and type Hello IRA",
+        "ms": 1638.0,
+        "calls": [
+          "open_application",
+          "type_text"
+        ],
+        "schema_count": 11,
+        "hit": true
+      },
+      {
+        "prompt": "Find the latest PDF in my downloads folder",
+        "ms": 1412.3,
+        "calls": [
+          "list_directory"
+        ],
+        "schema_count": 10,
+        "hit": true
+      },
+      {
+        "prompt": "Tell me a short story about the moon",
+        "ms": 2293.6,
+        "calls": [],
+        "schema_count": 0,
+        "hit": true
+      },
+      {
+        "prompt": "Open FileHandling on my desktop",
+        "ms": 1327.3,
+        "calls": [
+          "open_user_folder"
+        ],
+        "schema_count": 10,
+        "hit": true
+      },
+      {
+        "prompt": "Select the second Chrome profile",
+        "ms": 1056.2,
+        "calls": [
+          "select_chrome_profile"
+        ],
+        "schema_count": 10,
+        "hit": true
+      },
+      {
+        "prompt": "What do you remember about me?",
+        "ms": 955.0,
+        "calls": [
+          "recall_memory"
+        ],
+        "schema_count": 8,
+        "hit": true
+      }
+    ]
+  }
+}

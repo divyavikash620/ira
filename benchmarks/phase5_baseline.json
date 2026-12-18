@@ -1,0 +1,268 @@
+{
+  "timestamp": "2026-10-18T14:56:03+0530",
+  "hardware": {
+    "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU (6141 MiB)",
+    "cpu": "Intel Core i7-13620H",
+    "system_ram_gb": 15.64
+  },
+  "model_configuration": {
+    "llm_model": "qwen2.5:7b",
+    "whisper_model": "small",
+    "whisper_device": "cuda",
+    "whisper_compute_type": "float16",
+    "tts_engine": "edge"
+  },
+  "memory_states": {
+    "state_1_idle": {
+      "label": "1. Idle assistant",
+      "timestamp": 1792315333.320365,
+      "gpu_total_mib": 6141,
+      "gpu_used_mib": 124,
+      "gpu_free_mib": 5797,
+      "ram_total_gb": 15.64,
+      "ram_used_gb": 11.48,
+      "ram_percent": 73.4,
+      "cpu_percent": 7.2,
+      "ollama_ps": []
+    },
+    "state_2_ollama_alone": {
+      "label": "2. Ollama Qwen2.5-7B loaded alone",
+      "timestamp": 1792315340.8224835,
+      "gpu_total_mib": 6141,
+      "gpu_used_mib": 4247,
+      "gpu_free_mib": 1674,
+      "ram_total_gb": 15.64,
+      "ram_used_gb": 12.55,
+      "ram_percent": 80.3,
+      "cpu_percent": 31.3,
+      "ollama_ps": [
+        {
+          "raw_line": "qwen2.5:7b    845dbda0ea48    5.0 GB    16%/84% CPU/GPU    2048       14 minutes from now",
+          "name": "qwen2.5:7b",
+          "output": "qwen2.5:7b    845dbda0ea48    5.0 GB    16%/84% CPU/GPU    2048       14 minutes from now"
+        }
+      ],
+      "cold_latency_ms": 7036.93,
+      "warm_latency_ms": 1060.33
+    },
+    "state_3_whisper_alone": {
+      "label": "3. Whisper loaded and used on CUDA",
+      "timestamp": 1792315347.7570748,
+      "gpu_total_mib": 6141,
+      "gpu_used_mib": 863,
+      "gpu_free_mib": 5058,
+      "ram_total_gb": 15.64,
+      "ram_used_gb": 12.01,
+      "ram_percent": 76.8,
+      "cpu_percent": 1.5,
+      "ollama_ps": [],
+      "whisper_init_ms": 2606.25,
+      "whisper_transcribe_ms": 304.78,
+      "device": "cuda",
+      "compute_type": "float16"
+    },
+    "state_4_sequential": {
+      "label": "4. Ollama and Whisper used sequentially",
+      "timestamp": 1792315355.2290816,
+      "gpu_total_mib": 6141,
+      "gpu_used_mib": 4985,
+      "gpu_free_mib": 936,
+      "ram_total_gb": 15.64,
+      "ram_used_gb": 13.06,
+      "ram_percent": 83.5,
+      "cpu_percent": 38.9,
+      "ollama_ps": [
+        {
+          "raw_line": "qwen2.5:7b    845dbda0ea48    5.0 GB    16%/84% CPU/GPU    2048       14 minutes from now",
+          "name": "qwen2.5:7b",
+          "output": "qwen2.5:7b    845dbda0ea48    5.0 GB    16%/84% CPU/GPU    2048       14 minutes from now"
+        }
+      ],
+      "stt_latency_ms": 149.69,
+      "llm_latency_ms": 7020.35,
+      "total_session_ms": 7170.04
+    },
+    "state_5_concurrent_residency": {
+      "label": "5. Both models resident concurrently",
+      "timestamp": 1792315355.508961,
+      "gpu_total_mib": 6141,
+      "gpu_used_mib": 4985,
+      "gpu_free_mib": 936,
+      "ram_total_gb": 15.64,
+      "ram_used_gb": 13.07,
+      "ram_percent": 83.6,
+      "cpu_percent": 17.7,
+      "ollama_ps": [
+        {
+          "raw_line": "qwen2.5:7b    845dbda0ea48    5.0 GB    16%/84% CPU/GPU    2048       14 minutes from now",
+          "name": "qwen2.5:7b",
+          "output": "qwen2.5:7b    845dbda0ea48    5.0 GB    16%/84% CPU/GPU    2048       14 minutes from now"
+        }
+      ],
+      "concurrent_roundtrip_ms": 2127.25
+    },
+    "state_6_post_unload": {
+      "label": "6. After idle timeout / explicit unload",
+      "timestamp": 1792315360.732951,
+      "gpu_total_mib": 6141,
+      "gpu_used_mib": 863,
+      "gpu_free_mib": 5058,
+      "ram_total_gb": 15.64,
+      "ram_used_gb": 11.95,
+      "ram_percent": 76.4,
+      "cpu_percent": 5.2,
+      "ollama_ps": []
+    }
+  },
+  "piper_footprint": {
+    "piper_model": "C:\\Users\\divya\\Desktop\\ira\\models\\piper\\en_US-lessac-medium.onnx",
+    "load_duration_ms": 2420.15,
+    "synthesis_duration_ms": 106.41,
+    "gpu_vram_before_mib": 223,
+    "gpu_vram_after_mib": 223,
+    "gpu_vram_delta_mib": 0,
+    "status": "CPU_ONLY_ZERO_GPU_ALLOCATION"
+  },
+  "context_profiling": {
+    "1024": {
+      "num_ctx": 1024,
+      "cold_load_duration_ms": 8239.23,
+      "gpu_used_mib": 4295,
+      "gpu_free_mib": 1626,
+      "ram_used_gb": 13.0,
+      "prompts": {
+        "conversational_q": {
+          "median_duration_ms": 1978.57,
+          "p95_duration_ms": 2167.13,
+          "median_ttft_ms": 680.2,
+          "p95_ttft_ms": 746.97,
+          "median_char_count": 202,
+          "tool_calls_detected": 0,
+          "samples": 3
+        },
+        "follow_up_turn": {
+          "median_duration_ms": 3126.66,
+          "p95_duration_ms": 3492.22,
+          "median_ttft_ms": 693.36,
+          "p95_ttft_ms": 699.06,
+          "median_char_count": 251,
+          "tool_calls_detected": 0,
+          "samples": 3
+        },
+        "tool_based_request": {
+          "median_duration_ms": 7582.84,
+          "p95_duration_ms": 10530.76,
+          "median_ttft_ms": 1331.88,
+          "p95_ttft_ms": 5147.48,
+          "median_char_count": 583,
+          "tool_calls_detected": 1,
+          "samples": 3
+        },
+        "extended_history": {
+          "median_duration_ms": 6908.21,
+          "p95_duration_ms": 10281.36,
+          "median_ttft_ms": 678.09,
+          "p95_ttft_ms": 788.72,
+          "median_char_count": 594,
+          "tool_calls_detected": 0,
+          "samples": 3
+        }
+      }
+    },
+    "2048": {
+      "num_ctx": 2048,
+      "cold_load_duration_ms": 8387.76,
+      "gpu_used_mib": 4345,
+      "gpu_free_mib": 1576,
+      "ram_used_gb": 12.89,
+      "prompts": {
+        "conversational_q": {
+          "median_duration_ms": 2238.6,
+          "p95_duration_ms": 2852.28,
+          "median_ttft_ms": 654.63,
+          "p95_ttft_ms": 693.89,
+          "median_char_count": 241,
+          "tool_calls_detected": 0,
+          "samples": 3
+        },
+        "follow_up_turn": {
+          "median_duration_ms": 3385.67,
+          "p95_duration_ms": 3825.3,
+          "median_ttft_ms": 572.04,
+          "p95_ttft_ms": 727.64,
+          "median_char_count": 243,
+          "tool_calls_detected": 0,
+          "samples": 3
+        },
+        "tool_based_request": {
+          "median_duration_ms": 1356.56,
+          "p95_duration_ms": 2630.28,
+          "median_ttft_ms": 1356.56,
+          "p95_ttft_ms": 2630.28,
+          "median_char_count": 0,
+          "tool_calls_detected": 1,
+          "samples": 3
+        },
+        "extended_history": {
+          "median_duration_ms": 7072.03,
+          "p95_duration_ms": 9669.92,
+          "median_ttft_ms": 625.45,
+          "p95_ttft_ms": 748.7,
+          "median_char_count": 631,
+          "tool_calls_detected": 0,
+          "samples": 3
+        }
+      }
+    },
+    "4096": {
+      "num_ctx": 4096,
+      "cold_load_duration_ms": 14452.34,
+      "gpu_used_mib": 4313,
+      "gpu_free_mib": 1608,
+      "ram_used_gb": 12.55,
+      "prompts": {
+        "conversational_q": {
+          "median_duration_ms": 2233.27,
+          "p95_duration_ms": 2446.31,
+          "median_ttft_ms": 639.51,
+          "p95_ttft_ms": 801.77,
+          "median_char_count": 190,
+          "tool_calls_detected": 0,
+          "samples": 3
+        },
+        "follow_up_turn": {
+          "median_duration_ms": 4241.61,
+          "p95_duration_ms": 4667.57,
+          "median_ttft_ms": 672.1,
+          "p95_ttft_ms": 695.87,
+          "median_char_count": 296,
+          "tool_calls_detected": 0,
+          "samples": 3
+        },
+        "tool_based_request": {
+          "median_duration_ms": 1528.9,
+          "p95_duration_ms": 2720.47,
+          "median_ttft_ms": 1528.9,
+          "p95_ttft_ms": 2720.47,
+          "median_char_count": 0,
+          "tool_calls_detected": 1,
+          "samples": 3
+        },
+        "extended_history": {
+          "median_duration_ms": 8632.86,
+          "p95_duration_ms": 9810.7,
+          "median_ttft_ms": 682.15,
+          "p95_ttft_ms": 798.02,
+          "median_char_count": 690,
+          "tool_calls_detected": 0,
+          "samples": 3
+        }
+      }
+    }
+  },
+  "recommendation": {
+    "recommended_num_ctx": 2048,
+    "recommended_keep_alive": "15m",
+    "rationale": "2048 context provides 100% preservation of multi-turn conversation and tool schemas without exceeding 5.0 GB Ollama memory, leaving sufficient VRAM for CUDA Whisper (~500 MiB) on the 6 GB RTX 4050. 4096 context increases VRAM consumption and TTFT with negligible benefit for single-session voice dialogue."
+  }
+}

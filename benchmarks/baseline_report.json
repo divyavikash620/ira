@@ -1,0 +1,93 @@
+{
+  "timestamp": "2026-10-18T08:02:41.738518+00:00",
+  "platform": {
+    "os": "win32",
+    "python_executable": "C:\\Users\\divya\\Desktop\\ira\\.venv\\Scripts\\python.exe",
+    "python_version": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]"
+  },
+  "stt": {
+    "cpu_base_en_beam5": {
+      "device": "cpu",
+      "compute_type": "int8",
+      "beam_size": 5,
+      "load_latency_ms": 1061.66,
+      "transcribe_latency_ms": 560.68,
+      "status": "MEASURED"
+    },
+    "cpu_base_en_beam1": {
+      "device": "cpu",
+      "compute_type": "int8",
+      "beam_size": 1,
+      "transcribe_latency_ms": 462.04,
+      "status": "MEASURED"
+    },
+    "cuda_base_en_beam1": {
+      "device": "cuda",
+      "compute_type": "float16",
+      "beam_size": 1,
+      "dll_path": "C:\\Users\\divya\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\torch\\lib",
+      "transcribe_latency_ms": 2521.93,
+      "status": "MEASURED"
+    }
+  },
+  "llm": {
+    "non_streaming": {
+      "model": "qwen2.5:7b",
+      "stream": false,
+      "total_latency_ms": 7397.53,
+      "response_words": 6,
+      "status": "MEASURED"
+    },
+    "streaming": {
+      "model": "qwen2.5:7b",
+      "stream": true,
+      "ttft_ms": 650.64,
+      "ttfs_ms": 955.52,
+      "total_latency_ms": 1006.41,
+      "total_chunks": 8,
+      "response_words": 6,
+      "status": "MEASURED"
+    }
+  },
+  "tts": {
+    "pyttsx3": {
+      "init_latency_ms": 335.82,
+      "synthesis_latency_ms": 115.31,
+      "status": "MEASURED"
+    },
+    "edge_tts_file_based": {
+      "voice": "en-US-AriaNeural",
+      "file_synthesis_latency_ms": 1133.58,
+      "status": "MEASURED"
+    },
+    "edge_tts_in_memory": {
+      "bytes_received": 17136,
+      "memory_synthesis_latency_ms": 1174.42,
+      "status": "MEASURED"
+    },
+    "true_audible_playback": {
+      "status": "NOT MEASURED",
+      "reason": "Acoustic loopback measurement requires physical microphone input"
+    }
+  },
+  "classes": {
+    "class_a_direct_action": {
+      "description": "Direct OS action (e.g. open notepad, mocked)",
+      "estimated_baseline_ms": 2924.26,
+      "engineering_target_ms": "< 850 ms",
+      "status": "COMPUTED_BASELINE"
+    },
+    "class_b_conversational": {
+      "description": "Short conversational QA without tools",
+      "estimated_baseline_ms": 10291.79,
+      "engineering_target_ttfw_ms": "< 1,100 ms",
+      "status": "COMPUTED_BASELINE"
+    },
+    "class_c_multistep_tool": {
+      "description": "Multi-step tool workflow (mocked tool)",
+      "estimated_baseline_ms": 17789.32,
+      "engineering_target_summary_ms": "< 3,800 ms",
+      "status": "COMPUTED_BASELINE"
+    }
+  }
+}

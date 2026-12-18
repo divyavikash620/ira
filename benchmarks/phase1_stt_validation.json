@@ -1,0 +1,41 @@
+{
+  "cuda_discovery": {
+    "cublas_dir": "C:\\Users\\divya\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\torch\\lib",
+    "cudnn_dir": "C:\\Users\\divya\\Desktop\\ira\\.venv\\Lib\\site-packages\\ctranslate2",
+    "registered_dirs": [
+      "C:\\Users\\divya\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\torch\\lib",
+      "C:\\Users\\divya\\Desktop\\ira\\.venv\\Lib\\site-packages\\ctranslate2"
+    ],
+    "dll_handles_count": 2,
+    "status": "configured"
+  },
+  "whisper_small_cuda": {
+    "model": "small",
+    "device": "cuda",
+    "compute_type": "float16",
+    "cold_init_ms": 4599.3,
+    "cold_infer_ms": 676.3,
+    "warm_mean_ms": 301.8,
+    "warm_p50_ms": 304.3,
+    "warm_p95_ms": 324.4,
+    "tech_transcription": "Open VS Code and run PowerShell script for GitHub repository.",
+    "transcription_accuracy_sample": "Open Notepad and type hello world."
+  },
+  "whisper_base_en_cuda": {
+    "model": "base.en",
+    "device": "cuda",
+    "compute_type": "float16",
+    "cold_init_ms": 980.5,
+    "cold_infer_ms": 132.6,
+    "warm_p50_ms": 109.6,
+    "tech_transcription": "Open VS Code and run PowerShell script for GitHub repository."
+  },
+  "cpu_fallback": {
+    "device": "cpu",
+    "compute_type": "int8",
+    "init_ms": 3112.5,
+    "infer_ms": 4189.3,
+    "transcription": "Open Notepad and type hello world.",
+    "verified": true
+  }
+}

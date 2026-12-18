@@ -1,0 +1,265 @@
+{
+  "benchmark_timestamp": "2026-10-18T15:53:00+0530",
+  "hardware_environment": {
+    "os": "Microsoft Windows 11 Home",
+    "cpu": "Intel Core i7-13620H (16 threads)",
+    "ram_gb": 15.64,
+    "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU (6141 MiB)",
+    "python_version": "3.11.9",
+    "torch_cuda_available": true,
+    "whisper_model": "small (float16 on CUDA)",
+    "llm_model": "qwen2.5:7b (num_ctx=2048, keep_alive=15m)",
+    "tts_engines": [
+      "Edge-TTS (in-memory streaming)",
+      "Piper ONNX (local neural CPU)",
+      "pyttsx3 (SAPI5 offline)"
+    ]
+  },
+  "push_to_talk_hardware": {
+    "device_name": "Microphone Array (Intel\u00ae Smart ",
+    "trials": 20,
+    "boundary_definitions": {
+      "physical_key_release": "Physical switch release -> Windows keyboard hook (estimated 2-8 ms keyboard controller latency + 0-10 ms polling interval)",
+      "buffer_halt_ms": "Measured duration from check_key_pressed_fn()==False to setting _is_recording=False inside lock (stops audio chunk accumulation in sounddevice callback)",
+      "stream_teardown_ms": "Measured duration from key release detection until PortAudio InputStream context manager exit completes"
+    },
+    "buffer_halt_ms": {
+      "samples": 20,
+      "mean": 0.004,
+      "median": 0.004,
+      "p95": 0.008,
+      "min": 0.001,
+      "max": 0.014
+    },
+    "stream_teardown_ms": {
+      "samples": 20,
+      "mean": 151.38,
+      "median": 146.39,
+      "p95": 189.75,
+      "min": 122.51,
+      "max": 227.28
+    }
+  },
+  "speech_recognition": {
+    "model": "small",
+    "audio_duration_sec": 4.08,
+    "cold_init_ms": 1825.35,
+    "cold_transcribe_ms": 315.55,
+    "warm_cuda_float16_ms": {
+      "samples": 20,
+      "mean": 213.59,
+      "median": 214.03,
+      "p95": 218.48,
+      "min": 203.97,
+      "max": 226.28
+    },
+    "warm_cpu_fallback_ms": {
+      "samples": 5,
+      "mean": 3325.8,
+      "median": 3321.06,
+      "p95": 3379.25,
+      "min": 3288.97,
+      "max": 3392.67
+    },
+    "speedup_cuda_over_cpu": 15.52
+  },
+  "ollama_streaming": {
+    "model": "qwen2.5:7b",
+    "context_size": 2048,
+    "keep_alive": "15m",
+    "cold_load_total_ms": 7682.39,
+    "cold_ttft_ms": 7335.81,
+    "warm_ttft_ms": {
+      "samples": 20,
+      "mean": 596.37,
+      "median": 597.88,
+      "p95": 628.43,
+      "min": 516.27,
+      "max": 646.24
+    },
+    "warm_total_ms": {
+      "samples": 20,
+      "mean": 915.6,
+      "median": 913.57,
+      "p95": 946.72,
+      "min": 833.61,
+      "max": 965.12
+    },
+    "throughput_tok_per_sec": 7.66,
+    "baseline_reconciliation": {
+      "phase0_streaming_ttft_ms": 650.64,
+      "phase0_streaming_total_ms": 1006.41,
+      "phase0_non_streaming_total_ms": 7397.53,
+      "phase7_warm_ttft_median_ms": 597.88,
+      "phase7_warm_total_median_ms": 913.57,
+      "note": "Comparing Phase 0 streaming TTFT (650.64ms, num_ctx=4096) with Phase 7 warm TTFT (597.88ms, num_ctx=2048) shows an 8.1% TTFT reduction and 9.2% total generation reduction. The 7,397ms Phase 0 non-streaming figure represents a distinct non-streaming paradigm."
+    }
+  },
+  "tool_execution": {
+    "get_system_status_ms": {
+      "samples": 20,
+      "mean": 101.18,
+      "median": 101.1,
+      "p95": 101.59,
+      "min": 100.78,
+      "max": 103.31
+    },
+    "read_file_contents_ms": {
+      "samples": 20,
+      "mean": 0.454,
+      "median": 0.313,
+      "p95": 0.953,
+      "min": 0.267,
+      "max": 2.404
+    },
+    "search_local_files_ms": {
+      "samples": 20,
+      "mean": 17.52,
+      "median": 17.34,
+      "p95": 19.12,
+      "min": 15.38,
+      "max": 23.74
+    },
+    "run_terminal_command_ms": {
+      "samples": 20,
+      "mean": 15.32,
+      "median": 14.03,
+      "p95": 17.49,
+      "min": 12.39,
+      "max": 39.51
+    }
+  },
+  "text_to_speech": {
+    "phrase": "The capital of France is Paris.",
+    "edge_tts_first_chunk_ms": {
+      "samples": 20,
+      "mean": 814.43,
+      "median": 806.28,
+      "p95": 909.78,
+      "min": 691.53,
+      "max": 1109.5
+    },
+    "edge_tts_full_synthesis_ms": {
+      "samples": 20,
+      "mean": 1094.83,
+      "median": 1085.43,
+      "p95": 1213.34,
+      "min": 957.36,
+      "max": 1392.21
+    },
+    "piper_onnx_synthesis_ms": {
+      "samples": 20,
+      "mean": 2482.32,
+      "median": 2301.4,
+      "p95": 2599.23,
+      "min": 2233.66,
+      "max": 5781.08
+    },
+    "timing_distinction_note": "edge_tts_first_chunk_ms measures network and audio synthesis latency until the first audio byte is received in memory. Hardware playback buffer initialization adds ~15-25ms before audible speaker output."
+  },
+  "end_to_end_voice_roundtrip": {
+    "trials": 20,
+    "boundary_definition": "Starts at synthetic audio sample ingestion, proceeds sequentially through STT transcription, LLM chat streaming until first sentence terminator, and Edge-TTS synthesis until first audio chunk arrives in memory. Does not include WASAPI hardware playback scheduling (~15-25ms).",
+    "stt_ms": {
+      "samples": 20,
+      "mean": 467.53,
+      "median": 481.36,
+      "p95": 513.39,
+      "min": 209.41,
+      "max": 524.53
+    },
+    "llm_ttft_ms": {
+      "samples": 20,
+      "mean": 588.82,
+      "median": 577.22,
+      "p95": 674.69,
+      "min": 513.49,
+      "max": 793.69
+    },
+    "tts_first_chunk_ms": {
+      "samples": 20,
+      "mean": 1348.04,
+      "median": 1379.62,
+      "p95": 1859.84,
+      "min": 943.18,
+      "max": 2189.34
+    },
+    "total_roundtrip_ms": {
+      "samples": 20,
+      "mean": 3857.48,
+      "median": 3875.85,
+      "p95": 4429.99,
+      "min": 3121.32,
+      "max": 4919.78
+    }
+  },
+  "model_memory_residency": {
+    "vram_reconciliation": {
+      "physical_vram_total_mib": 6141,
+      "wddm_reserved_driver_overhead_mib": 220,
+      "user_accessible_vram_pool_mib": 5921,
+      "explanation": "nvidia-smi reports memory.total=6141 MiB. Across all states, memory.used + memory.free consistently totals 5921 MiB. The difference of 220 MiB is the Windows Display Driver Model (WDDM) hardware/driver reservation for Desktop Window Manager and display swapchains. In State 1 (idle), actual GPU memory used is 209 MiB (5712 MiB free). In State 2 (Faster-Whisper small alone), GPU memory used is 857 MiB (+648 MiB net model allocation). In State 3 (Ollama alone), GPU memory used is 4979 MiB (+4770 MiB net model allocation; ollama ps reports 5.0 GB buffer with 16%/84% CPU/GPU offload). In State 4 (concurrent both), actual GPU memory used is 4979 MiB with 942 MiB reported free; CTranslate2 and Ollama share existing driver contexts and pooled allocations without triggering OS paging. In State 5 (post cleanup via keep_alive=0), Ollama is evicted while Faster-Whisper remains in VRAM, returning GPU memory used to exactly 857 MiB (4122 MiB released, 5064 MiB free)."
+    },
+    "state_1_idle": {
+      "gpu_used_mib": 209,
+      "gpu_free_mib": 5712,
+      "ram_used_gb": 11.94
+    },
+    "state_2_whisper_alone": {
+      "gpu_used_mib": 857,
+      "vram_delta_mib": 648
+    },
+    "state_3_ollama_alone": {
+      "gpu_used_mib": 4979,
+      "vram_delta_mib": 4770,
+      "ollama_ps": [
+        {
+          "name": "qwen2.5:7b",
+          "raw": "qwen2.5:7b    845dbda0ea48    5.0 GB    16%/84% CPU/GPU    2048       14 minutes from now"
+        }
+      ]
+    },
+    "state_4_concurrent": {
+      "gpu_used_mib": 4979,
+      "gpu_free_mib": 942,
+      "ram_used_gb": 13.1,
+      "ollama_ps": [
+        {
+          "name": "qwen2.5:7b",
+          "raw": "qwen2.5:7b    845dbda0ea48    5.0 GB    16%/84% CPU/GPU    2048       14 minutes from now"
+        }
+      ]
+    },
+    "state_5_cleanup": {
+      "gpu_used_mib": 857,
+      "gpu_free_mib": 5064,
+      "vram_freed_mib": 4122,
+      "ram_used_gb": 11.97
+    }
+  },
+  "idle_cpu_utilization": {
+    "interval_seconds": 10,
+    "sample_count": 10,
+    "boundary_note": "Measures host system-wide CPU utilization over 10 consecutive 1-second intervals via psutil.cpu_percent(interval=1.0) with HUD active. Differs from Phase 6 HUD-only measurement which measured isolated Tkinter GUI process thread CPU (~0.0-0.2%).",
+    "cpu_percent": {
+      "samples": 10,
+      "mean": 4.45,
+      "median": 3.9,
+      "p95": 7.25,
+      "min": 2.0,
+      "max": 8.2
+    },
+    "samples": [
+      6.1,
+      4.0,
+      4.4,
+      2.9,
+      3.4,
+      8.2,
+      6.0,
+      2.0,
+      3.7,
+      3.8
+    ]
+  }
+}

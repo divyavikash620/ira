@@ -1,0 +1,42 @@
+{
+  "device_id": 1,
+  "device_name": "Microphone (AB13X USB Audio)",
+  "target_ms": 30.0,
+  "buffer_halt_p50_ms": 0.011,
+  "buffer_halt_mean_ms": 0.015,
+  "stream_teardown_p50_ms": 55.31,
+  "stream_teardown_p95_ms": 68.54,
+  "stream_teardown_mean_ms": 56.73,
+  "trials": [
+    {
+      "trial": 1,
+      "capture_halt_ms": 0.011,
+      "stream_teardown_ms": 44.44,
+      "audio_captured_sec": 0.312
+    },
+    {
+      "trial": 2,
+      "capture_halt_ms": 0.004,
+      "stream_teardown_ms": 70.39,
+      "audio_captured_sec": 0.312
+    },
+    {
+      "trial": 3,
+      "capture_halt_ms": 0.014,
+      "stream_teardown_ms": 55.31,
+      "audio_captured_sec": 0.312
+    },
+    {
+      "trial": 4,
+      "capture_halt_ms": 0.041,
+      "stream_teardown_ms": 52.36,
+      "audio_captured_sec": 0.312
+    },
+    {
+      "trial": 5,
+      "capture_halt_ms": 0.004,
+      "stream_teardown_ms": 61.15,
+      "audio_captured_sec": 0.312
+    }
+  ]
+}
