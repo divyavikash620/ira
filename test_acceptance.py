@@ -199,11 +199,12 @@ class TestSecurityPolicyAcceptance:
     def test_timeout_kills_process_tree(self):
         """Verifies that when a command times out on Windows, child processes are cleanly terminated."""
         import safety_policy
+        child_name = "ping.exe" if os.name == "nt" else "sleep"
         pre_pings = {
             p.pid for p in psutil.process_iter(["name", "pid"])
-            if (p.info.get("name") or "").lower() == "ping.exe"
+            if (p.info.get("name") or "").lower() == child_name
         }
-        cmd = "ping -n 10 127.0.0.1 > nul"
+        cmd = "ping -n 10 127.0.0.1 > nul" if os.name == "nt" else "sleep 10"
         scope = safety_policy.compute_action_scope_hash("run_terminal_command", {"command": cmd})
         res = tools.run_terminal_command(
             cmd,
@@ -217,7 +218,7 @@ class TestSecurityPolicyAcceptance:
         time.sleep(0.5)
         leaked_pings = [
             p.pid for p in psutil.process_iter(["name", "pid"])
-            if (p.info.get("name") or "").lower() == "ping.exe" and p.pid not in pre_pings
+            if (p.info.get("name") or "").lower() == child_name and p.pid not in pre_pings and p.status() != psutil.STATUS_ZOMBIE
         ]
         assert len(leaked_pings) == 0, f"Leaked ping processes after timeout: {leaked_pings}"
 
