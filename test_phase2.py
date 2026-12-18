@@ -208,7 +208,8 @@ class TestInputControllerSafety:
 
     def test_unicode_typing_and_foreground_mismatch(self):
         with patch("windows_apps.verify_foreground_window", return_value={"verified": True}), \
-             patch("automation.input_controller._send_unicode_via_win32", return_value=True) as mock_uni:
+             patch("automation.input_controller._send_unicode_via_win32", return_value=True) as mock_uni, \
+             patch("automation.input_controller.sys.platform", "win32"):
             res = input_controller.type_unicode_text("Café — 42°", expected_window="Notepad")
         assert res["status"] == "success"
         assert res["method"] == "win32_unicode_sendinput"
