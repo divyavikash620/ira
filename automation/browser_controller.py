@@ -21,7 +21,7 @@ import queue
 import re
 import threading
 import time
-from typing import Any, Callable, Dict, List, Optional
+from typing import Any, Callable, Dict, List, Optional, Tuple
 import urllib.parse
 
 from automation import element_resolver
@@ -187,7 +187,10 @@ class BrowserSessionManager:
                         self._context = self._browser.contexts[0] if self._browser.contexts else self._browser.new_context()
                     else:
                         use_headless = self._headless if self._headless is not None else bool(getattr(config, "BROWSER_HEADLESS", True))
-                        self._browser = self._pw.chromium.launch(headless=use_headless)
+                        self._browser = self._pw.chromium.launch(
+                            headless=use_headless,
+                            executable_path=os.environ.get("IRA_CHROMIUM_EXECUTABLE") or None,
+                        )
                         self._mode = "playwright_managed"
                         self._context = self._browser.new_context(viewport={"width": 1280, "height": 800})
 
